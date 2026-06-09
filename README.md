@@ -1,17 +1,16 @@
 # train-vibration-anomaly-detection
 Physics-based LSTM autoencoder for real-time anomaly detection in high-speed train suspensions. Quarter-car ODE model with semi-active hydraulic safety interlock. Interactive Gradio UI.
-
 # Train Vibration Anomaly Detection System
-
 **BEng Third Year Project — Lancaster University**  
 High-speed train suspension concept design with ML-based anomaly detection
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1uJTeCjOYhtzXJRkvNBKLKahWS3dcTnob?usp=drive_link)
 
+> ⚠️ **Concept Project — Not for Deployment**  
+> This is an academic learning project exploring physics-based simulation and ML-based anomaly detection. It is not a certified safety system and should not be used in real railway or industrial applications.
+
 ---
-
 ## Overview
-
 Physics-based anomaly detection system for high-speed train suspensions.
 Combines a two-degree-of-freedom quarter-car mechanical model with an LSTM
 autoencoder, triggering a semi-active hydraulic safety interlock on confirmed
@@ -22,11 +21,9 @@ broken-rail shock events — and demonstrates how an ML layer can respond to
 structural faults faster than rule-based monitoring alone.
 
 ---
-
 ## System Architecture
 
 ### 1 — Suspension Physics Model
-
 Two-mass quarter-car ODE solved with RK45 (`scipy.integrate.solve_ivp`):
 
 | Parameter | Value | Description |
@@ -45,16 +42,13 @@ handles fast shock energy — and its valve can be switched in milliseconds,
 making it suitable for active safety response.
 
 ### 2 — LSTM Autoencoder
-
 Trained exclusively on clean (normal operation) vibration data:
-
 - Sliding-window reconstruction: the model learns to reconstruct normal signals
 - Anomaly score: MSE between input and reconstruction per window
 - Threshold: dynamic (mean + n·σ of training reconstruction errors)
 - Debounce: N consecutive windows above threshold required before alert fires
 
 ### 3 — Safety Interlock
-
 On confirmed anomaly:
 - Hydraulic valve closes: total secondary damping jumps from 5,000 → 40,000 N·s/m
 - Train speed reduced proportionally to peak anomaly severity
@@ -62,17 +56,13 @@ On confirmed anomaly:
 - Minimum safe crawl speed floor of 30 km/h
 
 ---
-
 ## Interactive Demo
-
 Built with Gradio. Adjustable parameters: sequence length, sensitivity (σ),
 confirmation windows, batch size, and rolling RMS feature toggle.
 
 Run the notebook in Colab and interact with the full dashboard in-browser.
 
 ---
-
 ## Libraries
-
 `tensorflow` · `keras` · `scipy` · `numpy` · `pandas` · `scikit-learn`  
 `matplotlib` · `gradio`
